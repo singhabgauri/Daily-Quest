@@ -244,7 +244,7 @@ const Page = () => {
                     {getCharacterImage(level)}
                 </div>
                 <div>
-                    <p className="font-bold text-lg">Adventure Level: {level}</p>
+                    <p className="font-bold text-lg text-black">Adventure Level: {level}</p>
                     <p className="text-sm text-gray-700">Daily Streak: {streak} days 🔥</p>
                     <p className="text-xs text-purple-700 mt-1">Keep completing quests to level up your character!</p>
                 </div>
@@ -269,7 +269,7 @@ const Page = () => {
 
                 {/* 🏆 Achievement Journey - with animated ocean scene */}
                 <div className="mt-4 p-4 bg-gradient-to-r from-blue-200 to-blue-300 rounded-lg shadow-md">
-                    <h2 className="font-bold text-xl flex items-center gap-2">
+                    <h2 className="font-bold text-xl flex items-center gap-2 text-black">
                         <span>🏆</span> Achievement Journey
                     </h2>
                     <p className="text-sm text-gray-700">Level {level} - XP: {xp}/{levelXp}</p>
@@ -344,15 +344,15 @@ const Page = () => {
                     </p>
                     
                     {/* Level milestone markers */}
-                    <div className="w-full flex justify-between mt-1 px-1">
+                    {/* <div className="w-full flex justify-between mt-1 px-1">
                         <div className="text-xs text-blue-800">Start</div>
                         <div className="text-xs text-blue-800">Level {level + 1}</div>
-                    </div>
+                    </div> */}
                 </div>
 
                 {/* Badges section */}
                 <div className="mt-4 p-4 bg-gradient-to-br from-amber-100 to-amber-200 rounded-lg shadow-md">
-                    <h2 className="font-bold text-xl flex items-center gap-2">
+                    <h2 className="font-bold text-xl flex items-center gap-2 text-black">
                         <span>🎖️</span> Badges & Achievements
                     </h2>
                     <div className="flex flex-wrap gap-3 mt-3">
@@ -365,9 +365,9 @@ const Page = () => {
                                         : 'bg-gray-200 opacity-50'
                                 }`}
                             >
-                                <div className="text-2xl mb-1">{badge.icon}</div>
-                                <div className="text-xs font-bold">{badge.name}</div>
-                                <div className="text-xs text-center mt-1">{badge.description}</div>
+                                <div className="text-2xl mb-1 ">{badge.icon}</div>
+                                <div className="text-xs font-bold text-black">{badge.name}</div>
+                                <div className="text-xs text-center mt-1 text-black">{badge.description}</div>
                             </div>
                         ))}
                     </div>
