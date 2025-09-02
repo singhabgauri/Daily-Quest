@@ -6,7 +6,7 @@ const Page = () => {
     // Move ALL state declarations to the top, before any useEffect hooks
     const [popup, setPopup] = useState(false)
     const [openDropdown, setOpenDropdown] = useState(null);
-    const [selectedOption1, setSelectedOption1] = useState("Task Type 1");
+    const [selectedOption1, setSelectedOption1] = useState("Task Type ");
     const [selectedOption2, setSelectedOption2] = useState("Task Category");
     const [taskName, setTaskName] = useState("");
     const [sections, setSections] = useState([]); // This needs to be moved up!
@@ -27,7 +27,7 @@ const Page = () => {
     const dropdownRef2 = useRef(null);
     
     // Options for dropdowns
-    const options = ['option1', 'option2', 'option3'];
+    const options = ['Work Task', 'Home Task', 'Personal Task'];
     const categoryOptions = ['Habit', 'One-time', 'Daily'];
 
     // Now all the useEffect hooks after state initialization
