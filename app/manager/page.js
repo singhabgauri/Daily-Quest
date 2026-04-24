@@ -233,20 +233,20 @@ const Page = () => {
     const xpProgress = levelXp === 0 ? 0 : (xp / levelXp) * 100; // XP progress as percentage
 
     return (
-        <div className='relative mx-auto max-w-2xl bg-gradient-to-b from-blue-100 to-blue-200 my-16 p-8 rounded-lg flex flex-col gap-4 shadow-xl'>
-            <h1 className='font-bold text-3xl text-indigo-900 flex items-center gap-2 mb-4'>
+        <div className='relative mx-auto max-w-2xl bg-[var(--background)] text-[var(--foreground)] my-16 p-1 rounded-lg flex flex-col gap-4 shadow-xl'>
+            <h1 className='font-bold text-3xl text-[var(--foreground)] flex items-center gap-2 mb-4'>
                 <span>🗺️</span> Daily Adventure Log
             </h1>
             
             {/* Character avatar section */}
-            <div className="bg-gradient-to-r from-purple-100 to-purple-200 p-4 rounded-lg shadow-md flex items-center">
+            <div className="bg-[var(--background)] border p-1 rounded-lg shadow-md flex items-center">
                 <div className="text-7xl mr-4">
                     {getCharacterImage(level)}
                 </div>
                 <div>
-                    <p className="font-bold text-lg text-black">Adventure Level: {level}</p>
-                    <p className="text-sm text-gray-700">Daily Streak: {streak} days 🔥</p>
-                    <p className="text-xs text-purple-700 mt-1">Keep completing quests to level up your character!</p>
+                    <p className="font-bold text-lg text-[var(--foreground)]">Adventure Level: {level}</p>
+                    <p className="text-sm text-[var(--foreground)]">Daily Streak: {streak} days 🔥</p>
+                    <p className="text-xs text-[var(--foreground)]">Keep completing quests to level up your character!</p>
                 </div>
             </div>
 
@@ -265,7 +265,7 @@ const Page = () => {
                         style={{ width: `${progress}%` }}
                     />
                 </div>
-                <p className="text-sm text-gray-700">{completedTasks}/{totalTasks} quests completed</p>
+                <p className="text-sm text-[var(--foreground)] opacity-70">{completedTasks}/{totalTasks} quests completed</p>
 
                 {/* 🏆 Achievement Journey - with animated ocean scene */}
                 <div className="mt-4 p-4 bg-gradient-to-r from-blue-200 to-blue-300 rounded-lg shadow-md">
@@ -335,7 +335,7 @@ const Page = () => {
                     </div>
                     
                     {/* Achievement message */}
-                    <p className="text-xs text-gray-600 mt-2">
+                    <p className="text-xs text-[var(--foreground)] mt-2">
                         {xpProgress < 30 ? 
                             "Your journey has just begun! Complete tasks to sail forward!" : 
                             xpProgress < 70 ? 
@@ -351,8 +351,8 @@ const Page = () => {
                 </div>
 
                 {/* Badges section */}
-                <div className="mt-4 p-4 bg-gradient-to-br from-amber-100 to-amber-200 rounded-lg shadow-md">
-                    <h2 className="font-bold text-xl flex items-center gap-2 text-black">
+                <div className="mt-4 p-4 bg-[var(--background)] border rounded-lg shadow-md">
+                    <h2 className="font-bold text-xl flex items-center gap-2 text-[var(--foreground)]">
                         <span>🎖️</span> Badges & Achievements
                     </h2>
                     <div className="flex flex-wrap gap-3 mt-3">
@@ -361,13 +361,13 @@ const Page = () => {
                                 key={badge.id}
                                 className={`flex flex-col items-center justify-center p-3 rounded-lg ${
                                     badge.unlocked 
-                                        ? 'bg-amber-50 shadow-md' 
-                                        : 'bg-gray-200 opacity-50'
+                                        ? 'bg-[var(--background)] text-[var(--foreground)] shadow-md' 
+                                        : 'bg-[var(--background)] text-[var(--foreground)] opacity-50'
                                 }`}
                             >
                                 <div className="text-2xl mb-1 ">{badge.icon}</div>
-                                <div className="text-xs font-bold text-black">{badge.name}</div>
-                                <div className="text-xs text-center mt-1 text-black">{badge.description}</div>
+                                <div className="text-xs font-bold text-[var(--foreground)">{badge.name}</div>
+                                <div className="text-xs text-center mt-1 text-[var(--foreground)] opacity-70">{badge.description}</div>
                             </div>
                         ))}
                     </div>
@@ -493,12 +493,9 @@ const Page = () => {
                         .map((section) => (
                             <div 
                                 key={section.id} 
-                                className={`${section.completed ? 
-                                    'bg-gradient-to-r from-gray-100 to-gray-200 opacity-75' : 
-                                    'bg-gradient-to-r from-yellow-50 to-amber-100'} 
-                                    p-4 rounded-lg shadow-md border-l-4 
-                                    ${section.completed ? 'border-gray-400' : 'border-amber-500'} 
-                                    transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1`}
+                                className={`p-4 rounded-lg shadow-md border-l-4 
+                                ${section.completed  ? 'bg-[var(--background)] text-[var(--foreground)] opacity-60 border-gray-400' : 'bg-[var(--background)] text-[var(--foreground)] border-amber-500'} 
+                                transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1`}
                             >
                                 <div className="flex justify-between items-center">
                                     <div className="flex items-center gap-3">
@@ -532,10 +529,10 @@ const Page = () => {
                 </div>
 
                 {popup && (
-                    <div className='absolute bg-gradient-to-r from-blue-100 to-indigo-100 bg-opacity-95 left-0 right-0 top-35 mx-auto w-full max-w-2xl p-4 rounded-lg shadow-xl border-2 border-indigo-200'>
+                    <div className='absolute bg-[var(--background)] text-[var(--foreground)] bg-opacity-95 left-0 right-0 top-35 mx-auto w-full max-w-2xl p-4 rounded-lg shadow-xl border border-indigo-200'>
                         <div className='flex flex-col gap-2'>
                             <div className="flex">
-                                <h1 className='font-bold mx-2 my-1 p-2 text-xl text-indigo-900 flex items-center gap-2'>
+                                <h1 className='font-bold mx-2 my-1 p-2 text-xl text-[var(--foreground)] flex items-center gap-2'>
                                     <span>📜</span> New Quest
                                 </h1>
                             </div>
@@ -546,7 +543,7 @@ const Page = () => {
                                     placeholder="Enter Quest Name"
                                     value={taskName}
                                     onChange={(e) => setTaskName(e.target.value)}
-                                    className="w-full p-2 mx-4 m-2 rounded border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none"
+                                    className="w-full p-2 mx-4 m-2 rounded border bg-[var(--background)] text-[var(--foreground)] focus:border-indigo-500 focus:outline-none"
                                 />
                             </div>
 
@@ -554,7 +551,7 @@ const Page = () => {
                                 <input
                                     type="text"
                                     placeholder='Enter Quest Type'
-                                    className='w-full p-2 mx-4 m-2 rounded border-2 border-indigo-200'
+                                    className='w-full p-2 mx-4 m-2 rounded border-2 '
                                 />
                             </div>
                         </div>
@@ -566,19 +563,19 @@ const Page = () => {
                                     <button
                                         key={`dropdown1-${selectedOption1}`}
                                         onClick={() => toggleDropdown("dropdown1")}
-                                        className='w-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white p-2 rounded-lg'
+                                        className='w-full bg-[var(--background)] text-[var(--foreground)] p-2 rounded-lg'
                                     >
                                         {selectedOption1}
                                     </button>
 
                                     {openDropdown === "dropdown1" && (
-                                        <div className='absolute top-full left-0 w-full bg-white shadow-lg rounded-b-lg z-10'>
+                                        <div className='absolute top-full left-0 w-full bg-[var(--background)] text-[var(--foreground)] shadow-lg border rounded-b-lg z-10'>
                                             <ul>
                                                 {options.map((option, index) => (
                                                     <li
                                                         key={index}
                                                         onClick={() => handleSelect(option, 1)}
-                                                        className="p-2 hover:bg-indigo-50 cursor-pointer"
+                                                        className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer"
                                                     >
                                                         {option}
                                                     </li>
@@ -595,19 +592,19 @@ const Page = () => {
                                     <button
                                         key={`dropdown2-${selectedOption2}`}
                                         onClick={() => toggleDropdown("dropdown2")}
-                                        className='w-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white p-2 rounded-lg'
+                                        className='w-full bg-[var(--background)] text-[var(--foreground)] p-2 rounded-lg'
                                     >
                                         {selectedOption2}
                                     </button>
 
                                     {openDropdown === "dropdown2" && (
-                                        <div className='absolute top-full left-0 w-full bg-white shadow-lg rounded-b-lg z-10'>
+                                        <div className='absolute top-full left-0 w-full bg-[var(--background)] text-[var(--foreground)] shadow-lg border rounded-b-lg z-10'>
                                             <ul>
                                                 {categoryOptions.map((option, index) => (
                                                     <li
                                                         key={index}
                                                         onClick={() => handleSelect(option, 2)}
-                                                        className="p-2 hover:bg-indigo-50 cursor-pointer"
+                                                        className="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer"
                                                     >
                                                         {option}
                                                     </li>
@@ -621,13 +618,13 @@ const Page = () => {
 
                         <div className='flex justify-end gap-4 p-2 m-2'>
                             <button 
-                                className='bg-gradient-to-r from-green-500 to-green-600 text-white p-2 rounded-lg hover:shadow-lg transition-all' 
+                                className='bg-[var(--background)] text-[var(--foreground)] p-2 rounded-lg hover:shadow-lg transition-all' 
                                 onClick={addSection}
                             >
                                 Begin Quest
                             </button>
                             <button
-                                className='bg-gradient-to-r from-gray-400 to-gray-500 text-white p-2 rounded-lg hover:shadow-lg transition-all'
+                                className='bg-[var(--background)] text-[var(--foreground)] p-2 rounded-lg hover:shadow-lg transition-all'
                                 onClick={() => setPopup(false)}
                             >
                                 Cancel
